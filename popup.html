@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SentinAI Deepfake Analysis</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-900 text-white p-4 w-96">
+    <div class="container mx-auto">
+      <h1 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">
+        SentinAI Forensics
+      </h1>
+
+      <div class="bg-gray-800 rounded-lg shadow-lg p-4 mb-4">
+        <h2 class="text-lg font-semibold mb-3">Scan Tab Video</h2>
+        <div class="flex space-x-2">
+          <button
+            id="startScan"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition"
+          >
+            Start Analysis
+          </button>
+          <button
+            id="stopScan"
+            class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded hidden transition"
+          >
+            Stop Analysis
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="bg-gray-800 rounded-lg shadow-lg p-4 mb-4 border-l-4 border-blue-500"
+      >
+        <h2
+          class="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-1"
+        >
+          Current Status
+        </h2>
+        <div id="simulatedScanResult" class="text-xl font-bold">
+          Ready to Scan
+        </div>
+      </div>
+
+      <div class="bg-gray-800 rounded-lg shadow-lg p-4">
+        <h2 class="text-lg font-semibold mb-3">Detection Metrics</h2>
+        <div id="detectionResults" class="space-y-3 text-sm">
+          <div class="flex justify-between border-b border-gray-700 pb-1">
+            <span class="text-gray-400">Deepfake:</span>
+            <span id="deepfakeResult" class="font-mono">N/A</span>
+          </div>
+          <div class="flex justify-between border-b border-gray-700 pb-1">
+            <span class="text-gray-400">Model Family:</span>
+            <span id="yoloResult" class="font-mono">N/A</span>
+          </div>
+          <div class="flex justify-between border-b border-gray-700 pb-1">
+            <span class="text-gray-400">Engine State:</span>
+            <span id="poseResult" class="font-mono">Standby</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Local Latency:</span>
+            <span id="objectResult" class="font-mono">0ms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
